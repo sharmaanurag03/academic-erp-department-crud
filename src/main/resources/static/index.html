@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Academic ERP - Departments</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>Academic ERP &mdash; Department Management</h1>
+    <div id="user-info">
+        <span id="user-name"></span>
+        <span id="user-role" class="badge"></span>
+        <form action="/logout" method="post" style="display:inline">
+            <button type="submit" class="secondary">Logout</button>
+        </form>
+    </div>
+</header>
+
+<div id="message" class="hidden"></div>
+
+<main>
+    <section id="form-section" class="card hidden">
+        <h2 id="form-title">Create Department</h2>
+        <form id="dept-form" novalidate>
+            <input type="hidden" id="dept-id">
+            <label>Name
+                <input type="text" id="dept-name" maxlength="100" placeholder="e.g. Admin, Accounts">
+            </label>
+            <label>Capacity
+                <input type="number" id="dept-capacity" min="1" max="10000" placeholder="e.g. 10">
+            </label>
+            <div class="actions">
+                <button type="submit" id="save-btn">Create</button>
+                <button type="button" id="cancel-btn" class="secondary hidden">Cancel</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Departments</h2>
+        <table>
+            <thead>
+            <tr><th>ID</th><th>Name</th><th>Capacity</th><th>Employees</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="dept-table"></tbody>
+        </table>
+    </section>
+
+    <section id="employees-section" class="card hidden">
+        <h2>Employees of <span id="emp-dept-name"></span></h2>
+        <table>
+            <thead>
+            <tr><th>ID</th><th>Name</th><th>Email</th><th>Title</th><th>Photograph</th></tr>
+            </thead>
+            <tbody id="emp-table"></tbody>
+        </table>
+    </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

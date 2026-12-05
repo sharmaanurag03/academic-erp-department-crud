@@ -1,0 +1,13 @@
+# build output
+target/
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# never commit Google OAuth credentials or local env files
+client_secret*.json
+*.env
+.env*
